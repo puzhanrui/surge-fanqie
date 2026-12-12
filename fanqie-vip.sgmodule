@@ -1,0 +1,29 @@
+#!name=番茄小说 VIP 解锁 + 去广告 (v7.2.9)
+#!desc=网络层解锁会员标识/权益开关/付费引导, 并拦截广告 SDK; 付费正文仍需客户端 Hook
+#!author=YG
+#!system=ios
+
+[Rule]
+# 穿山甲 / GroMore / 巨量 广告 SDK
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,gromore.com,REJECT
+DOMAIN-SUFFIX,ad.snssdk.com,REJECT
+DOMAIN-SUFFIX,ads.snssdk.com,REJECT
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+DOMAIN-SUFFIX,ads.byteoversea.com,REJECT
+
+[URL Rewrite]
+# 购买/下单/支付引导: 直接掐掉, 会员页的「立即开通」会变灰或空
+^https?:\/\/[a-z0-9\-]+\.fqnovel\.com\/.*(order|purchase|charge|iap|goods|product)\/ - reject
+^https?:\/\/[a-z0-9\-]+\.fqnovel\.com\/.*(pay_?wall|pay_?guide|pay_?popup) - reject
+
+[Script]
+# 会员标识与付费墙字段改写(全 host 生效, 靠 MITM hostname 限定范围)
+番茄VIP = type=http-response,pattern=^https?:\/\//,requires-body=1,max-size=4194304,script-path=https://gist.githubusercontent.com/puzhanrui/63e320956587cd74039164406c4ff962/raw/52a4b2dae1458151077aabf6c664852a92eae807/fanqie-vip.js,timeout=20
+
+# 广告接口 JSON 清洗(和上面共存, 只处理广告字段)
+番茄去广告 = type=http-response,pattern=^https?:\/\/(api[a-z0-9\-]*\.fqnovel\.com|reading\.fqnovel\.com|api\.fqnovel\.com|[a-z0-9\-]+\.snssdk\.com)\//,requires-body=1,max-size=2097152,script-path=https://gist.githubusercontent.com/puzhanrui/63e320956587cd74039164406c4ff962/raw/61a355130ae2d6d4b6cf1231dc949923416feb6d/fanqie-adblock.js,timeout=15
+
+[MITM]
+hostname = %APPEND% *.fqnovel.com, *.snssdk.com, *.zijieapi.com, *.pstatp.com, *.byteimg.com, *.bytecdntp.com, *.pangolin-sdk-toutiao.com, *.pglstatp-toutiao.com, *.gromore.com
