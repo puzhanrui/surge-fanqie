@@ -20,10 +20,10 @@ DOMAIN-SUFFIX,ads.byteoversea.com,REJECT
 
 [Script]
 # 会员标识与付费墙字段改写(全 host 生效, 靠 MITM hostname 限定范围)
-番茄VIP = type=http-response,pattern=^https?:\/\//,requires-body=1,max-size=4194304,script-path=https://raw.githubusercontent.com/puzhanrui/surge-fanqie/main/fanqie-vip.js,timeout=20
+番茄VIP = type=http-response,pattern=^https?:\/\//,requires-body=1,max-size=4194304,script-path=https://raw.githubusercontent.com/puzhanrui/surge-fanqie/refs/heads/main/fanqie-vip.js,timeout=20
 
 # 广告接口 JSON 清洗(和上面共存, 只处理广告字段)
-番茄去广告 = type=http-response,pattern=^https?:\/\/(api[a-z0-9\-]*\.fqnovel\.com|reading\.fqnovel\.com|api\.fqnovel\.com|[a-z0-9\-]+\.snssdk\.com)\//,requires-body=1,max-size=2097152,script-path=https://raw.githubusercontent.com/puzhanrui/surge-fanqie/main/fanqie-adblock.js,timeout=15
+番茄去广告 = type=http-response,pattern=^https?:\/\/(api[a-z0-9\-]*\.fqnovel\.com|reading\.fqnovel\.com|api\.fqnovel\.com|[a-z0-9\-]+\.snssdk\.com)\//,requires-body=1,max-size=2097152,script-path=https://raw.githubusercontent.com/puzhanrui/surge-fanqie/refs/heads/main/fanqie-adblock.js,timeout=15
 
 [MITM]
 hostname = %APPEND% *.fqnovel.com, *.snssdk.com, *.zijieapi.com, *.pstatp.com, *.byteimg.com, *.bytecdntp.com, *.pangolin-sdk-toutiao.com, *.pglstatp-toutiao.com, *.gromore.com
