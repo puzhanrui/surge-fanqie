@@ -1,0 +1,38 @@
+#!name=番茄小说听书领时长开关 (7.2.9 / Surge 5)
+#!desc=配合去广告 v5 用：平时关着；听书时长用完要看视频领时长时打开本模块（排在 v5 上面），领完立刻关掉。打开期间开屏/章末广告会一起回来，属预期。直播引流与短剧域名不在放行名单里，打开时仍被 v5 拦。
+#!system=ios
+
+[Rule]
+# ---- 放行激励广告相关域名（与 v5 的广告拦截段一一对应，策略改 DIRECT）----
+DOMAIN-KEYWORD,pangolin,DIRECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,DIRECT
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,DIRECT
+DOMAIN-SUFFIX,pangle.io,DIRECT
+DOMAIN,ads.toutiao.com,DIRECT
+DOMAIN,ad.toutiao.com,DIRECT
+DOMAIN,ad.zijieapi.com,DIRECT
+DOMAIN,ads3-normal.zijieapi.com,DIRECT
+DOMAIN,ads5-normal.zijieapi.com,DIRECT
+DOMAIN,ads3-normal-lf.zijieapi.com,DIRECT
+DOMAIN,ads5-normal-lf.zijieapi.com,DIRECT
+DOMAIN,zlink.ugsdk.cn,DIRECT
+DOMAIN-KEYWORD,-ad.qznovelvod.com,DIRECT
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,DIRECT
+DOMAIN-KEYWORD,-ad-sign.fqnovelpic.com,DIRECT
+DOMAIN,i-lq.snssdk.com,DIRECT
+DOMAIN,is-lq.snssdk.com,DIRECT
+DOMAIN,mi.gdt.qq.com,DIRECT
+DOMAIN,sdk.e.qq.com,DIRECT
+DOMAIN-SUFFIX,mobads.baidu.com,DIRECT
+DOMAIN,open.e.kuaishou.com,DIRECT
+DOMAIN-SUFFIX,anythinktech.com,DIRECT
+
+# ============================================================
+# 用法
+# 1. 在 Surge 模块列表里把本模块排到「番茄小说去广告 v5」上面，平时保持关闭。
+# 2. 听书时长用完时：打开本模块 -> 回番茄点「看视频领最高 90 分钟时长」，
+#    可以多看几次叠加，饭点/签到/开宝箱的时长也趁这时一起领。
+# 3. 领完立刻关掉本模块，再听书/看书，广告拦截恢复。
+# 4. 说明：听书时长是账号服务端记的，Surge 域名规则改不了服务端时长，
+#    公开模块也没有解锁听书时长的；这个开关只是让领时长时不用整套关掉 v5。
+# ============================================================
